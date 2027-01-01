@@ -81,14 +81,14 @@
   "renders": {
     "before": {
       "file": "text_bridge_before.png",
-      "sha256": "fe11d4b2bcaf651e2558def86c236ef7f9c864224cc0ca06cd3d2a61240ac3e6",
-      "bytes": 1177852,
+      "sha256": "720f1f4713fb5020dc3b0f9d77d8975a4415dd8b4acdff52a4961fb108a6d6d3",
+      "bytes": 1177460,
       "note": "The pipeline's previous export, whose inspection flagged the bank and bridge proportions; pixels unmodified."
     },
     "after": {
       "file": "text_bridge_after.png",
-      "sha256": "239c10dbc23a0736e3f3983f2f4cae717ab9f241fdc291a819514664908e5628",
-      "bytes": 1204662,
+      "sha256": "d4e8948a9f546d99a68391fb9e7fd35e596835984d377f38d2991bd2246ce228",
+      "bytes": 1204270,
       "note": "The corrected run's final render (iteration 1); pixels unmodified."
     },
     "independent_reopen": {

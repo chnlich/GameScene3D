@@ -58,9 +58,12 @@ class Spending(Record):
 
 
 class MeshyConfig(Record):
-    endpoint: Literal["https://api.staging.meshy.ai", "https://api.meshy.ai"]
+    endpoint: Annotated[
+        str,
+        Field(max_length=261, pattern=r"^https://(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*meshy\.ai$"),
+    ]
     key_file: Path
-    model: Literal["meshy-7"]
+    model: Literal["meshy-7", "meshy-7.5"]
     concurrency: Annotated[int, Field(ge=1)]
     poll_seconds: Positive
     request_timeout_seconds: Positive

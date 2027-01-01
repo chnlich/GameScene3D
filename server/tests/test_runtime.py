@@ -85,7 +85,7 @@ def test_failure_preserves_evidence(config, tmp_path, monkeypatch, fault):
         elif fault == "evidence":
             (directory / "evidence.json").write_text("{}")
         elif fault == "private":
-            result["summary"] = "/home/private/secret api_key=confidential"
+            result["summary"] = "/example/private/secret api_key=confidential"
         elif fault == "path":
             result["artifacts"]["glb"] = "../outside.glb"
         elif fault == "symlink":
@@ -94,7 +94,7 @@ def test_failure_preserves_evidence(config, tmp_path, monkeypatch, fault):
         elif fault == "original":
             result["artifacts"]["original"] = "preview.png"
         elif fault == "exception":
-            raise RuntimeError("/home/private/config.yaml api_key=confidential")
+            raise RuntimeError("/example/private/config.yaml api_key=confidential")
         return result
 
     monkeypatch.setattr("server.runtime.capability", lambda config: (broken, "Offline fixture"))
@@ -103,7 +103,7 @@ def test_failure_preserves_evidence(config, tmp_path, monkeypatch, fault):
         assert job["status"] == "failed", job
         validate("Error", job["error"])
         assert "confidential" not in json.dumps(job)
-        assert "/home/private" not in json.dumps(job)
+        assert "/example/private" not in json.dumps(job)
         assert (config.data_dir / job["id"] / "evidence.json").exists()
         assert job["result"] is None
 

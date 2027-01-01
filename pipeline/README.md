@@ -24,18 +24,15 @@ import/export, and Meshy access. Inference runs on the backend selected by the
 required `inference_backend` setting; there is no default. The `codex` backend uses
 an authenticated local Codex CLI with the package's existing host authentication
 and no OpenAI API key. The `glm` backend posts OpenAI-compatible chat completions
-to the configured intranet GLM gateway, with base64 image input and `json_schema`
-structured output; the gateway needs no key. Setting `enable_thinking: false`
+to the configured GLM gateway endpoint, with base64 image input and `json_schema`
+structured output. Setting `enable_thinking: false`
 passes `chat_template_kwargs.enable_thinking: false` so responses return the
 schema-constrained content directly instead of spending the token budget on
 reasoning, while `true` (the default) preserves the gateway's reasoning output.
 Numeric bound keywords (`minimum`, `maximum` and their exclusive variants) are
-stripped from the GLM wire schema because the gateway's structured decoder
-mishandles them; correctness is enforced by pydantic validation after the call.
-Setting `structured_decoding: false` (default `true`) instead embeds the schema
-in the prompt and sends no `response_format`, because the gateway's guided
-decoding also corrupts bound-carrying numbers and placeholder-fills optional
-list fields.
+stripped from the GLM wire schema; correctness is enforced by pydantic validation
+after the call. Setting `structured_decoding: false` (default `true`) instead
+embeds the schema in the prompt and sends no `response_format`.
 Copy `config.example.yaml`
 to private local storage and set explicit executable and owner-only key-file paths.
 `pipeline.runner.preflight(config_path)` returns public-safe local readiness
@@ -106,10 +103,12 @@ position, target and up. Source aspect comes from decoded image dimensions;
 text-only aspect comes from the generated composition. Projection and normalized
 observed landmarks come from scene analysis, with measured reprojection errors.
 
-Models above the staging rigging face limit are remeshed to the configured
-polygon target before rigging; the original textured model remains the final
-surface source. Staging v2 remesh submissions return a task object, and the
-verified v1 read representation supplies download URLs for the same task ID.
+Models above the pipeline's 320,000-face rigging threshold are remeshed to
+the configured polygon target before rigging; the original textured model
+remains the final surface source. A v2 remesh submission is read for its task
+ID and polled through the v1 read route for status and download URLs; other
+submissions take the task ID from the response's `result` field and poll the
+same route.
 Rig selection compares original and rigged textures and UVs. Differing materials
 use original UV/PBR with transferred weights, retaining the original 3.5%-of-height
 95th-percentile surface-distance rejection threshold. Pose targets and achieved

@@ -106,9 +106,8 @@ Three.js module and Draco decoder URLs. Compare contract bytes with the reposito
 file and check JS/WASM MIME types. Stop only the server started for the check.
 Keep command and log evidence under ignored `runtime/`, outside public assets.
 
-Existing `server/tests/` files are retained as historical offline plumbing evidence.
-Their capability checks predate pipeline-owned preflight; they were not rerun or
-updated for this integration review. Offline GLBs do not prove model generation.
+Run `uv run python -m pytest` for offline server checks, including pipeline
+preflight with missing prerequisites. Offline GLBs do not prove model generation.
 Full pipeline integration and viewer/browser verification
 remain separate integration dependencies.
 

@@ -29,8 +29,8 @@
   },
   "preview_image": {
     "file": "wall_scene_hero.png",
-    "sha256": "ace9d13575ebf9f5f43fe3a81739299abcc259733885664bfd336ca6437211b9",
-    "bytes": 1533696,
+    "sha256": "54daf37b7492c1b683f6573181e0b09d38964a9c8bf6be2e3c3d926353093f6c",
+    "bytes": 1533201,
     "dimensions": [1920, 818],
     "note": "Hero render used as the catalog card preview."
   },

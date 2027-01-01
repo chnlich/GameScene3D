@@ -3,7 +3,7 @@
   "artifact": "duel_atmosphere.glb",
   "sha256": "ad8a872120d17e89acd86c30d915379da3cd8f11177b95909c9249a96a1a1c5c",
   "bytes": 13493872,
-  "provenance": "User-selected demo example, from the cg_duel_atmosphere artifact of session c52d0f28-b9de-4aac-b606-8c843cf77f1e; a static recreation of the red/green light-blade clash at 01:54–01:57 in the StarCraft II opening cinematic (YouTube RDp2JCorZLA). Character models were generated with Meshy, screened, then reworked in Blender — not original game assets. Not an end-to-end output of the current automated pipeline.",
+  "provenance": "User-selected demo example, from the cg_duel_atmosphere artifact of a build session; a static recreation of the red/green light-blade clash at 01:54–01:57 in the StarCraft II opening cinematic (YouTube RDp2JCorZLA). Character models were generated with Meshy, screened, then reworked in Blender — not original game assets. Not an end-to-end output of the current automated pipeline.",
   "current_file_checks": {
     "glb_version": 2,
     "header_length_matches_file": true,
@@ -24,7 +24,7 @@
     "note": "Mid-clip reference frame used for the recreation; the reference frame was copied unmodified."
   },
   "verification": {
-    "source_session": "c52d0f28-b9de-4aac-b606-8c843cf77f1e",
+    "source_session": "a build session",
     "summary": "An independent Blender 5.2.1 LTS process reopened cg_duel_atmosphere.blend and rendered for verification: all 8 textures are packed inline with no missing external images; a character bone-position check confirmed the pose is unchanged.",
     "blender_reopen": true,
     "textures_packed": true,

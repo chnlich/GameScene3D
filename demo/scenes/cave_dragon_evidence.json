@@ -34,8 +34,8 @@
   },
   "preview_image": {
     "file": "cave_dragon_hero.png",
-    "sha256": "3cccdd85c7ea3040e86de7c0562a822c0aa3476c32ad0030d64432e169b4e2bb",
-    "bytes": 2579123,
+    "sha256": "b5dab6ed47bef884a59bdd38ebcd3abc22f7a27062547a55a6823f1217cceeaf",
+    "bytes": 2578619,
     "dimensions": [1920, 1080],
     "note": "Hero render used as the catalog card preview."
   },

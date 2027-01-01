@@ -6,7 +6,7 @@ codex:
   reasoning: high
   concurrency: 2
   timeout_seconds: 300
-# Required when inference_backend is glm. The gateway is intranet-only and uses no key.
+# Required when inference_backend is glm. The endpoint is an OpenAI-compatible chat-completions API.
 glm:
   endpoint: https://REPLACE_WITH_GLM_GATEWAY_HOST/v1
   model: REPLACE_WITH_GLM_MODEL_ID
@@ -14,12 +14,12 @@ glm:
   timeout_seconds: 300
   max_tokens: 65536
   enable_thinking: false
-  # false embeds the schema in the prompt because the gateway's guided decoding mishandles numeric bounds and optional lists.
+  # false embeds the schema in the prompt and sends no response_format.
   structured_decoding: false
 meshy:
-  endpoint: https://api.staging.meshy.ai
+  endpoint: https://api.meshy.ai
   key_file: /REPLACE_WITH_PRIVATE_KEY_FILE
-  model: meshy-7
+  model: meshy-7.5
   concurrency: 2
   poll_seconds: 20
   request_timeout_seconds: 90

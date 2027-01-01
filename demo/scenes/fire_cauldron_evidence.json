@@ -33,8 +33,8 @@
   },
   "preview_image": {
     "file": "fire_cauldron_hero.png",
-    "sha256": "c3986af48bfddf4a107ef292f4e0bb93af85570e8f51ce6744be48a21d9ead8c",
-    "bytes": 1888780,
+    "sha256": "561431a09903492f312477afd96b0d2125171d7bcc0a0ba6afcfc40229f6b5cf",
+    "bytes": 1888276,
     "dimensions": [1920, 818],
     "note": "Hero render (128 samples, 1920x818) used as the catalog card preview."
   },

@@ -124,8 +124,10 @@ class Meshy:
                     self._reserve(directory, route, payload, bound)
                     response = self._request(route, payload)
                     write_json(receipt, response)
-                # Staging v2 remesh returns the task object directly. Its v1 read
-                # representation exposes the same ID with model_urls for downloads.
+                # The pipeline reads the task ID from the v2 remesh response
+                # object or the 'result' field of other responses, and polls
+                # v2 remesh tasks through the v1 read route for status and
+                # download URLs.
                 task_id = response['id'] if route == '/openapi/v2/remesh' else response['result']
                 if not isinstance(task_id, str) or not task_id or '/' in task_id:
                     raise RuntimeError('Meshy submission did not return a task ID; reconcile receipt')
@@ -210,8 +212,9 @@ class Meshy:
         rig_input_id = task_id
         if self.config.rigging_enabled and asset.articulated:
             faces = triangle_count(model)
-            # Staging rigging rejects inputs above 320,000 faces; preserve the original
-            # textured surface and simplify only the provider's skeleton source.
+            # The pipeline remeshes inputs above its 320,000-face rigging
+            # threshold before rigging; the original textured surface is
+            # preserved and the remesh feeds only rigging.
             if faces > 320000:
                 remesh_payload = {'input_task_id': task_id,
                                   'target_polycount': self.config.rig_target_polycount,
@@ -225,7 +228,7 @@ class Meshy:
                 remeshed_faces = triangle_count(remeshed)
                 write_json(remesh_dir / 'geometry.json', {'original_faces': faces, 'remeshed_faces': remeshed_faces})
                 if remeshed_faces > 320000:
-                    raise RuntimeError('Remeshed model still exceeds the provider rigging face limit')
+                    raise RuntimeError('Remeshed model still exceeds the rigging face limit')
             _, result, rig_dir = self.task('/openapi/v1/rigging',
                 {'input_task_id': rig_input_id, 'height_meters': asset.height_meters}, budget.rig_credits_upper_bound)
             rig = rig_dir / 'rigged.glb'

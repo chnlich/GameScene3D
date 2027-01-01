@@ -3,10 +3,12 @@ import io
 import json
 
 import pytest
+import yaml
 from fastapi.testclient import TestClient
 from PIL import Image
 from pydantic import ValidationError
 
+from pipeline.models import MeshyConfig
 from server.app import create_app
 from server.config import load_config
 from server.files import ROOT, public_safe, validate
@@ -14,9 +16,39 @@ from server.runtime import capability
 from conftest import image_bytes, submit_text
 
 
-def test_honest_missing_pipeline(config, tmp_path, monkeypatch):
-    monkeypatch.setattr("server.runtime.shutil.which", lambda name: f"/test/{name}")
+@pytest.fixture
+def meshy_config():
+    config = yaml.safe_load((ROOT / "pipeline/config.example.yaml").read_text())["meshy"]
+    config["spending"]["authorization"] = "Offline test only"
+    return config
 
+
+@pytest.mark.parametrize("endpoint", ["https://api.meshy.ai", "https://sample.meshy.ai"])
+def test_meshy_endpoint(meshy_config, endpoint):
+    meshy_config["endpoint"] = endpoint
+    assert MeshyConfig.model_validate(meshy_config).endpoint == endpoint
+
+
+@pytest.mark.parametrize("endpoint", [
+    "http://api.meshy.ai",
+    "https://api.meshy.ai.example.com",
+    "https://example.com",
+    "https://notmeshy.ai",
+    "https://user@api.meshy.ai",
+    "https://api.meshy.ai:443",
+    "https://api.meshy.ai/x",
+    "https://api.meshy.ai?x",
+    "https://api.meshy.ai#x",
+    "https://api.meshy.ai\n",
+    "https://sample..meshy.ai",
+])
+def test_invalid_meshy_endpoint(meshy_config, endpoint):
+    meshy_config["endpoint"] = endpoint
+    with pytest.raises(ValidationError, match="endpoint"):
+        MeshyConfig.model_validate(meshy_config)
+
+
+def test_honest_missing_pipeline(config, tmp_path, monkeypatch):
     def missing(name):
         raise ModuleNotFoundError("pipeline.runner missing")
 
@@ -37,10 +69,15 @@ def test_honest_missing_pipeline(config, tmp_path, monkeypatch):
 def test_missing_prerequisite(config, monkeypatch, missing):
     if missing == "config":
         config.generation_config.unlink()
-    monkeypatch.setattr("server.runtime.shutil.which", lambda name: None if name == missing else f"/test/{name}")
+    else:
+        sample = yaml.safe_load((ROOT / "pipeline/config.example.yaml").read_text())
+        sample["meshy"]["spending"]["authorization"] = "Offline test only"
+        config.generation_config.write_text(yaml.safe_dump(sample))
+        monkeypatch.setattr("pipeline.runner.shutil.which", lambda name: None if name == missing else f"/test/{name}")
     generate, note = capability(config)
     assert generate is None
-    assert ("configuration" if missing == "config" else missing) in note
+    expected = "inaccessible" if missing == "config" else f"{missing} configured executable is unavailable"
+    assert expected in note.lower()
     assert str(config.generation_config) not in note
 
 
@@ -126,7 +163,7 @@ def test_root_config_validation(tmp_path):
         load_config(path)
 
 
-@pytest.mark.parametrize("value", ["/home/user/private", "C:\\Users\\private", {"api_key": "sensitive"}, "Bearer sensitive"])
+@pytest.mark.parametrize("value", ["/example/private", "C:\\Users\\private", {"api_key": "sensitive"}, "Bearer sensitive"])
 def test_private_output_rejected(value):
     with pytest.raises(ValueError):
         public_safe(value)
